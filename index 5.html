@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Series</title>
+<meta name="claude:search" content="A streaming-service style surprise page. A dark cinematic poster with a big title, a Play button and a list of episodes that each open a short message. Looks like a Netflix show page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0b0b0f;--red:#e50914;--mute:#b8b8c2;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:"Trebuchet MS",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.wm{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font:600 12px Georgia,serif;letter-spacing:.14em;color:rgba(255,255,255,.55);z-index:20;pointer-events:none}
+.hero{min-height:62vh;display:flex;flex-direction:column;justify-content:flex-end;padding:60px 22px 26px;background:radial-gradient(120% 80% at 50% 0%,#7a0b12 0%,#2a0508 45%,var(--bg) 100%)}
+.tag{font-size:12px;letter-spacing:.3em;color:var(--red);font-weight:700}
+h1{margin:8px 0 2px;font:900 22vw/0.95 "Trebuchet MS",Arial,sans-serif;letter-spacing:.02em;overflow-wrap:anywhere}
+.sub{font-size:16px;letter-spacing:.5em;color:var(--mute)}
+.meta{margin:14px 0 18px;font-size:13px;color:var(--mute)}
+.play{align-self:flex-start;border:0;border-radius:6px;background:#fff;color:#000;font:700 17px "Trebuchet MS",Arial,sans-serif;padding:12px 28px;cursor:pointer}
+.sec{padding:8px 18px 40px;max-width:640px;margin:0 auto}
+.sec h2{font-size:18px;margin:18px 0 12px}
+.ep{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:10px;border-radius:10px;background:#17171f;cursor:pointer}
+.ep b{font-size:26px;color:var(--mute);width:28px;text-align:center}
+.ep div{flex:1}.ep strong{display:block;font-size:16px}.ep span{font-size:13px;color:var(--mute)}
+.ov{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;padding:0 9vw;box-sizing:border-box;background:linear-gradient(160deg,#4a0a10,#0b0b0f);z-index:10;padding-top:env(safe-area-inset-top,0px)}
+.ov.on{display:flex;animation:f .5s}
+@keyframes f{from{opacity:0}}
+.ov small{letter-spacing:.3em;color:var(--red);font-weight:700;font-size:12px}
+.ov h3{font-size:9vw;margin:8px 0 12px;line-height:1.05}
+.ov p{font-size:5vw;line-height:1.4;color:#f0f0f5;margin:0 0 26px}
+.row{display:flex;gap:10px}
+.row button{border:1.5px solid #fff;background:transparent;color:#fff;border-radius:24px;padding:10px 22px;font:600 15px "Trebuchet MS",Arial,sans-serif;cursor:pointer}
+.row .go{background:#fff;color:#000}
+@media(min-width:700px){h1{font-size:120px}.ov h3{font-size:54px}.ov p{font-size:24px}.ov{padding:0 calc(50vw - 300px)}}
+</style>
+</head>
+<body>
+<div class="wm" dir="auto">بصمه | bassma</div>
+<section class="hero">
+  <div class="tag">A SPECIAL ORIGINAL</div>
+  <h1 id="t">DANA</h1>
+  <div class="sub">THE SERIES</div>
+  <div class="meta">2026 &nbsp;•&nbsp; 4 episodes &nbsp;•&nbsp; Feel-good</div>
+  <button class="play" id="pl">▶ Play</button>
+</section>
+<section class="sec"><h2>Episodes</h2><div id="eps"></div></section>
+<div class="ov" id="ov"><small id="k"></small><h3 id="h"></h3><p id="p"></p><div class="row"><button id="cl">Close</button><button class="go" id="nx">Next ▶</button></div></div>
+<script>
+var DISPLAY="Dana";
+try{var h=decodeURIComponent(location.hash.slice(1)).replace(/[^A-Za-z0-9 _-]/g,"").slice(0,20);if(h&&!/universal/i.test(h))DISPLAY=h.replace(/[-_]/g," ")}catch(e){}
+document.getElementById("t").textContent=DISPLAY.toUpperCase();
+
+
+// ---- Edit your episodes here ----
+var EPS=[
+ {t:"The First Impression",d:"Impossible to miss.",x:"From the first moment, you stood out. I admired that right away."},
+ {t:"The Fan Club",d:"Membership: one.",x:"Consider me an official fan. Your style, your way of thinking, all of it."},
+ {t:"The Best Part",d:"The scene everyone loves.",x:"What I admire most is how real you are. Never change that."},
+ {t:"The Season Finale",d:"But the show goes on.",x:"Thank you for being someone worth looking up to. Keep shining."}
+];
+// ---------------------------------
+
+var ov=document.getElementById("ov"),cur=0;
+EPS.forEach(function(e,i){
+  var d=document.createElement("div");d.className="ep";
+  d.innerHTML="<b>"+(i+1)+"</b><div><strong>"+e.t+"</strong><span>"+e.d+"</span></div><span>▶</span>";
+  d.onclick=function(){open_(i)};document.getElementById("eps").appendChild(d)
+});
+function open_(i){
+  cur=i;var e=EPS[i];
+  document.getElementById("k").textContent="EPISODE "+(i+1);
+  document.getElementById("h").textContent=e.t;
+  document.getElementById("p").textContent=e.x;
+  document.getElementById("nx").textContent=i<EPS.length-1?"Next ▶":"Replay ↺";
+  ov.className="ov on"
+}
+document.getElementById("pl").onclick=function(){open_(0)};
+document.getElementById("cl").onclick=function(){ov.className="ov"};
+document.getElementById("nx").onclick=function(){open_(cur<EPS.length-1?cur+1:0)};
+</script>
+</body>
+</html>
